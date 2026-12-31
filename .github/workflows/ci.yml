@@ -1,6 +1,9 @@
 name: CI
 
 on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */3 * * *" # Build and deploy every 3 hours.
   pull_request:
     types:
       - opened
@@ -22,6 +25,7 @@ permissions: {}
 jobs:
   check:
     name: Check
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1.4.2
@@ -30,6 +34,7 @@ jobs:
 
   check-linter-rules:
     name: Check linter rules up-to-date
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,6 +47,8 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    # Apply the Cloudflare environment's protection rules only to builds on main.
+    environment: ${{ github.ref_name == 'main' && 'cloudflare' || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -70,3 +77,11 @@ jobs:
       - run: pnpm run build
       - run: pnpm lint
       - run: node --test tests/*.test.ts
+
+      - name: Deploy to Cloudflare
+        # Skipped where no Cloudflare account is set, as in a fork.
+        if: github.ref_name == 'main' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+        run: pnpm exec cf deploy ./dist
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

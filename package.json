@@ -35,6 +35,7 @@
     "@tailwindcss/vite": "^4.1.18",
     "@types/node": "^25.0.10",
     "@vitejs/plugin-vue": "^6.0.3",
+    "cf": "^1.4.0",
     "eslint-plugin-vue": "^10.7.0",
     "robusta-playground": "link:../robusta/napi/playground",
     "shiki": "^4.0.0",
