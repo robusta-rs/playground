@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-sidebar: hsl(var(--sidebar));
+  --radius-md: calc(var(--radius) - 2px);
+}
+
+:root {
+  --background: 40 100% 99%;
+  --foreground: 24 30% 13%;
+  --primary: 21 70% 34%;
+  --primary-foreground: 40 100% 99%;
+  --muted: 35 44% 92%;
+  --muted-foreground: 20 14% 34%;
+  --accent: 35 44% 92%;
+  --accent-foreground: 21 70% 34%;
+  --secondary: 35 44% 92%;
+  --secondary-foreground: 24 30% 13%;
+  --destructive: 0 65% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 34 34% 87%;
+  --input: 33 30% 78%;
+  --ring: var(--primary);
+  --radius: 0.5rem;
+  --sidebar: 36 56% 96%;
+  color-scheme: light;
+}
+
+.dark {
+  --background: 24 26% 7%;
+  --foreground: 31 45% 90%;
+  --primary: 30 72% 70%;
+  --primary-foreground: 24 26% 7%;
+  --muted: 26 26% 11%;
+  --muted-foreground: 28 23% 71%;
+  --accent: 25 25% 15%;
+  --accent-foreground: 30 72% 70%;
+  --secondary: 26 26% 11%;
+  --secondary-foreground: 31 45% 90%;
+  --destructive: 0 65% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 25 25% 15%;
+  --input: 25 21% 22%;
+  --ring: var(--primary);
+  --sidebar: 22 27% 6%;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--input)) transparent;
+  }
+
+  body {
+    margin: 0;
+    background: hsl(var(--sidebar));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  [role="checkbox"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+}
+
+.app-header {
+  background: hsl(var(--sidebar));
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.configuration-options h2 {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 20px;
+}
+
+.settings-toggle-row {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.configuration-options input {
+  height: 28px;
+  padding: 0 8px;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  border-color: hsl(var(--border));
+  border-radius: 4px;
+  font-size: 12px;
+  box-shadow: none;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.configuration-options input:hover {
+  border-color: hsl(var(--input));
+}
+
+.configuration-options input:focus-visible {
+  border-color: hsl(var(--primary) / 0.7);
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
+}
+
+.configuration-options .settings-toggle-row label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.settings-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 1px solid hsl(var(--border));
+  padding-left: 12px;
+}
+
+.configuration-options [role="checkbox"] {
+  position: relative;
+  height: 14px;
+  width: 14px;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+/* Keep a comfortable pointer target around the compact checkbox. */
+.configuration-options [role="checkbox"]::before {
+  position: absolute;
+  inset: -6px;
+  content: "";
+}
+
+.configuration-options [role="checkbox"] svg {
+  height: 12px;
+  width: 12px;
+}
+
+.configuration-options .settings-toggle-row [role="checkbox"] {
+  margin-right: 6px;
+}
+
+.settings-disclosure > summary {
+  display: flex;
+  min-height: 26px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 5px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  list-style: none;
+  cursor: pointer;
+  transition: color 150ms;
+}
+
+.settings-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-disclosure > summary:hover,
+.settings-disclosure[open] > summary {
+  color: hsl(var(--foreground));
+}
+
+.settings-disclosure > summary:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
+.settings-chevron {
+  transition: transform 150ms;
+}
+
+.settings-disclosure[open] > summary .settings-chevron {
+  transform: rotate(90deg);
+}
+
+.settings-disclosure[open] > .settings-detail-content {
+  margin-top: 8px;
+  animation: settings-reveal 150ms ease-out;
+}
+
+@media (pointer: coarse) {
+  .settings-toggle-row,
+  .settings-disclosure > summary {
+    min-height: 32px;
+  }
+
+  .configuration-options input {
+    height: 32px;
+  }
+
+  .configuration-options [role="checkbox"]::before {
+    inset: -9px;
+  }
+}
+
+@keyframes settings-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.workspace {
+  background: hsl(var(--background));
+  overflow: hidden;
+}
+
+.panel-heading {
+  min-height: 45px;
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--background));
+}
+
+.output-preview pre {
+  padding: 16px 20px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* Shiki emits both palettes so output follows theme changes immediately. */
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+}
+
+.theme-toggle svg {
+  animation: theme-in 160ms ease-out;
+}
+
+@keyframes theme-in {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

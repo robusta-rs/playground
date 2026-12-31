@@ -1,0 +1,68 @@
+[
+  {
+    "value": "broken-null-check",
+    "category": "correctness",
+    "fix": "none",
+    "default": true
+  },
+  {
+    "value": "duplicate-import",
+    "category": "correctness",
+    "fix": "fixable_safe_fix_or_unsafe_fix",
+    "default": true
+  },
+  {
+    "value": "modifier-order",
+    "category": "style",
+    "fix": "fixable_fix",
+    "default": false
+  },
+  {
+    "value": "prefer-expression-lambda",
+    "category": "style",
+    "fix": "fixable_safe_fix_or_unsafe_fix",
+    "default": false
+  },
+  {
+    "value": "redundant-lambda-parameter-parentheses",
+    "category": "style",
+    "fix": "fixable_fix",
+    "default": false
+  },
+  {
+    "value": "redundant-return",
+    "category": "pedantic",
+    "fix": "fixable_fix",
+    "default": false
+  },
+  {
+    "value": "redundant-semicolons",
+    "category": "correctness",
+    "fix": "fixable_fix",
+    "default": true
+  },
+  {
+    "value": "redundant-super-call",
+    "category": "pedantic",
+    "fix": "fixable_safe_fix_or_unsafe_fix",
+    "default": false
+  },
+  {
+    "value": "unused-import",
+    "category": "correctness",
+    "fix": "fixable_safe_fix_or_unsafe_fix",
+    "default": true
+  },
+  {
+    "value": "unused-local-variable",
+    "category": "correctness",
+    "fix": "fixable_safe_fix_or_unsafe_fix",
+    "default": true
+  },
+  {
+    "value": "uppercase-long-suffix",
+    "category": "style",
+    "fix": "fixable_fix",
+    "default": false
+  }
+]

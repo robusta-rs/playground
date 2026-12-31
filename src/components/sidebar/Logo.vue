@@ -1,0 +1,26 @@
+<script setup lang="ts">
+const commit = import.meta.env.ROBUSTA_COMMIT || "unknown";
+</script>
+
+<template>
+  <div class="flex shrink-0 items-center gap-3">
+    <a
+      class="flex items-center transition-opacity hover:opacity-75"
+      href="https://robusta.rs"
+      aria-label="Robusta homepage"
+    >
+      <img class="hidden h-5 dark:block" src="/robusta-light.svg" alt="Robusta logo" />
+      <img class="block h-5 dark:hidden" src="/robusta-dark.svg" alt="Robusta logo" />
+    </a>
+    <a
+      v-if="commit !== 'unknown'"
+      :href="`https://github.com/robusta-rs/robusta/commit/${commit}`"
+      class="hidden rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:text-foreground sm:block"
+      target="_blank"
+      rel="noopener noreferrer"
+      :aria-label="`View commit ${commit.slice(0, 7)}`"
+    >
+      {{ commit.slice(0, 7) }}
+    </a>
+  </div>
+</template>
