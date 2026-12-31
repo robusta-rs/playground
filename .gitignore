@@ -1,5 +1,6 @@
 dist/
 node_modules/
+.cloudflare/
 .vite/
 tsconfig.tsbuildinfo
 .eslintcache
